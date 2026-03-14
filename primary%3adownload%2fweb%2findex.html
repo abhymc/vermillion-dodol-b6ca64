@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genshin Style UI (Dark Mode)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* 1. Base Variables (Default: Light Mode) */
+    :root {
+      --bg-primary: #e6ecf7;
+      --bg-secondary: #fff;
+      --text-primary: #333;
+      --text-secondary: #5b74e7;
+      --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --hero-gradient: linear-gradient(135deg, #4f74a8, #7f96c9);
+      --search-item-bg: #e9eefb;
+    }
+
+    /* 2. Dark Mode Variables */
+    body[data-theme="dark"] {
+      --bg-primary: #1a202c; 
+      --bg-secondary: #2d3748; 
+      --text-primary: #f7fafc; 
+      --text-secondary: #90cdf4; 
+      --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      --hero-gradient: linear-gradient(135deg, #1b3a5e, #3a5c8c); 
+      --search-item-bg: #4a5568;
+    }
+
+    /* 3. Global Styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+        scroll-behavior: smooth; 
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background 0.5s, color 0.5s;
+    }
+    
+    /* 4. Header & Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: var(--bg-secondary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky; 
+      top: 0;
+      z-index: 999;
+    }
+    .logo { font-size: 24px; color: var(--text-secondary); font-weight: 700; }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--text-secondary); }
+
+    /* Gaya Tombol Tema */
+    .theme-toggle {
+      margin-right: 15px;
+      padding: 6px 10px;
+      border-radius: 50%; 
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      background: var(--search-item-bg);
+      color: var(--text-primary);
+      transition: background 0.3s;
+    }
+
+    .auth button {
+      margin-left: 10px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .login { 
+      background: var(--bg-secondary); 
+      border: 1px solid var(--text-secondary); 
+      color: var(--text-secondary); 
+    }
+    .login:hover { 
+      background: var(--text-secondary); 
+      color: #fff; 
+    }
+    .signup { 
+      background: var(--text-secondary); 
+      color: #fff; 
+    }
+
+    /* 5. Hero Section (Layla) */
+    .hero {
+      margin: 20px auto;
+      width: 90%;
+      background: var(--hero-gradient);
+      border-radius: 24px;
+      display: flex;
+      padding: 30px 40px;
+      color: #fff;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+      position: relative; 
+      overflow: hidden;
+    }
+    .hero-text { max-width: 50%; z-index: 10; }
+    .hero-text h1 { font-size: 56px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+    .hero-text p { opacity: 0.9; line-height: 1.6; }
+    .hero-text a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #ffde9c; 
+      text-decoration: none;
+      border-bottom: 2px solid #ffde9c;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .hero img {
+      max-width: 350px;
+      margin-left: auto;
+      position: absolute; 
+      right: 0;
+      bottom: -10px; 
+      z-index: 5;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    /* 6. Sections & Cards */
+    .section {
+      width: 90%;
+      margin: 40px auto;
+    }
+    .section h2 { 
+      margin-bottom: 20px; 
+      border-left: 5px solid var(--text-secondary);
+      padding-left: 10px;
+    }
+
+    .artworks {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto; 
+      padding-bottom: 10px;
+    }
+    .art-card {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 10px;
+      min-width: 160px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .art-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .art-card p {
+      font-size: 12px;
+      margin-top: 5px;
+      text-align: center;
+      color: var(--text-primary);
+      opacity: 0.7;
+    }
+
+    .search-box {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      max-width: 320px;
+      flex-shrink: 0;
+    }
+    .search-item {
+      background: var(--search-item-bg);
+      padding: 10px 15px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .search-item:hover { 
+      background: var(--text-secondary); 
+      opacity: 0.2; 
+    }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      flex-grow: 1;
+    }
+    .info-card {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      border-top: 4px solid var(--text-secondary); 
+      transition: transform 0.3s;
+    }
+    .info-card h4 { margin-bottom: 5px; color: var(--text-secondary); 
+    }
+    .foto1 {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 50px;
+      box-shadow: var(--card-shadow);
+      border-top: 8px solid var(--text-secondary); 
+      transition: transform 0.3s;
+      text-decoration-color: #000000;
+    }
+    /* Gaya Kartu Tautan Sosial */
+    .social-links {
+      border-top: 4px solid #f09433; 
+    }
+    .social-icon {
+      font-size: 24px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .social-icon.tiktok { color: #000; }
+    .social-icon.instagram { color: #e1306c; }
+    .social-icon.whatsapp { color: #25d366; }
+
+    .social-icon:hover {
+      transform: scale(1.15);
+    }
+    body[data-theme="dark"] .social-icon.tiktok { color: #fff; }
+
+
+    /* 7. Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none; 
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: var(--bg-secondary);
+      padding: 30px;
+      border-radius: 16px;
+      width: 320px;
+      max-width: 90%;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+    .modal-content input {
+      width: 100%; 
+      padding: 10px; 
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: var(--bg-primary); 
+      color: var(--text-primary);
+    }
+    .modal-content button {
+        background: var(--text-secondary);
+        color: #fff;
+        border: none;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<header>
+    <img src="https://iili.io/faqXZnR.th.png" alt="Logo EGS" width=100/>
+  <div class=""> EGS SMP ERTERTAINMENT </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="https://wa.me/+6283839962706" target="_blank">Owner </a>
+    <a href="https://wa.me/+6282260129426" target="_blank">Developer </a> 
+  </nav>
+  <div class="auth">
+    <button class="theme-toggle">☀️</button>
+    <button class="login">Log in</button>
+    <button class="signup">Sign up</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-text">
+    <h1>EGS SMP Entertainment</h1>
+    <p>Welcome To Website EGS SMP ENTERTAINMENT.   
+     Terimakasih telah mengunjungi Website EGS SMP.
+     Jangan lupa Join Grup EGS SMP.</p>
+    <a href="https://chat.whatsapp.com/HbzFFgz3MwE9n5bzYObrwP" target="_blank">Join Grup</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>EGS SMP Komunitas</h2>
+  <div class="artworks">
+    <div class="art-card">
+      <img src="https://iili.io/faC8awB.th.png">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCSy1n.th.png">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCrh0X.th.png">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faC4gTv.th.png">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCsyJ9.th.jpg">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCDo4R.th.jpg">
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCbuKx.th.jpg"> 
+    </div>
+    <div class="art-card">
+      <img src="https://iili.io/faCbPO7.th.jpg">
+    </div>
+    <div class="art-card">
+        <img src="https://iili.io/faCyWUx.th.jpg">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="komunitas" style="display:flex; gap:40px; align-items:flex-start;">
+  <div class="search-box">
+    <h3>Admin Server: </h3><br>
+    <div class="search-item">DayyAnim [Owner]</div>
+    <div class="search-item">TesanDevx [Developer]</div>
+    <div class="search-item">Jordi_Jerman [Co-Owner]</div>
+    <div class="search-item">GiyuuBurn_ [Co-Owner]</div>
+    <div class="search-item">RasyidTaksi [Admin]</div>
+    <div class="search-item">waring_bosok [Admin]</div>
+    <div class="search-item">Abi_Gaming [Admin]</div>
+    <div class="search-item">Rafaa [Admin]</div>
+  </div>
+  <div class="info">
+    <div class="info-card">
+      <h4>Rules</h4>
+      <p>- Simple aja Jangan Rusuh </p>
+      <p>- Jangan jomok</p>
+      <p>- No 18+</p>
+      <p>- No rasis </p>
+      <p>- Jangan hina admin dan owner </p>
+    </div>
+    <div class="info-card">
+      <h4>Server Version </h4>
+      <p>Java:</p>
+      <p>Version 1.13 - 1.21.11</p>
+      <p>Bedrock:</p>
+      <p>Version 1.21.90 - 1.21.123</p>
+    </div>
+    <div class="info-card">
+      <h4>Address</h4>
+      <p>Ip dan port??</p>
+      <p>Join grup!!!</p>
+    </div>
+    <div class="foto1">
+        <h1>Link:</h1> <a href="https://sociabuzz.com/dayyaja">Support </a>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div id="loginModal" class="modal-overlay">
+  <div class="modal-content">
+    <h2>Login Akun</h2><br>
+    <input id="loginUser" type="text" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()" style="width:100%;">Login</button>
+    <p id="loginMsg" style="color:red; font-size:13px; margin-top:10px; text-align:center;"></p>
+  </div>
+</div>
+
+<div id="signupModal" class="modal-overlay">
+  <div class="modal-content">
+    <h2>Buat Akun</h2><br>
+    <input id="signupUser" type="text" placeholder="Username">
+    <input id="signupPass" type="password" placeholder="Password">
+    <button onclick="signup()" style="width:100%;">Daftar Sekarang</button>
+    <p id="signupMsg" style="color:red; font-size:13px; margin-top:10px; text-align:center;"></p>
+  </div>
+</div>
+
+<script>
+  const loginModal = document.getElementById('loginModal');
+  const signupModal = document.getElementById('signupModal');
+  
+  // LOGIC TEMA
+  const themeToggle = document.querySelector('.theme-toggle');
+  const body = document.body;
+  const preferredTheme = localStorage.getItem('theme');
+
+  function updateToggleIcon(theme) {
+    themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+  }
+
+  if (preferredTheme) {
+    body.setAttribute('data-theme', preferredTheme);
+    updateToggleIcon(preferredTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    body.setAttribute('data-theme', 'dark');
+    updateToggleIcon('dark');
+  } else {
+    updateToggleIcon('light');
+  }
+
+  themeToggle.onclick = () => {
+    const currentTheme = body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateToggleIcon(newTheme);
+  };
+  // AKHIR LOGIC TEMA
+
+  // Event listener untuk tombol Login & Signup
+  document.querySelector('.login').onclick = () => loginModal.style.display = 'flex';
+  document.querySelector('.signup').onclick = () => signupModal.style.display = 'flex';
+
+  // Event listener untuk menutup modal saat mengklik di luar
+  window.onclick = e => {
+    if (e.target === loginModal) loginModal.style.display = 'none';
+    if (e.target === signupModal) signupModal.style.display = 'none';
+  };
+
+  function signup() {
+    const signupUser = document.getElementById('signupUser');
+    const signupPass = document.getElementById('signupPass');
+    const signupMsg = document.getElementById('signupMsg');
+
+    const user = signupUser.value.trim();
+    const pass = signupPass.value.trim();
+
+    if (!user || !pass) {
+      signupMsg.textContent = 'Silakan isi semua kolom.';
+      return;
+    }
+
+    try {
+        localStorage.setItem('user', JSON.stringify({ username: user, password: pass }));
+        alert('Sign up berhasil! Silakan Log In menggunakan akun Anda.');
+        signupModal.style.display = 'none';
+        signupUser.value = '';
+        signupPass.value = '';
+        signupMsg.textContent = '';
+    } catch (e) {
+        signupMsg.textContent = 'Gagal menyimpan data. Coba lagi.';
+    }
+  }
+
+  function login() {
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const loginMsg = document.getElementById('loginMsg');
+
+    const data = JSON.parse(localStorage.getItem('user'));
+
+    if (!data) {
+      loginMsg.textContent = 'Belum ada akun terdaftar. Silakan Sign Up terlebih dahulu.';
+      return;
+    }
+
+    if (loginUser.value === data.username && loginPass.value === data.password) {
+      alert(`Login berhasil, Selamat datang ${data.username}!`);
+      loginModal.style.display = 'none';
+      loginUser.value = '';
+      loginPass.value = '';
+      loginMsg.textContent = '';
+    } else {
+      loginMsg.textContent = 'Username atau password salah.';
+    }
+  }
+</script>
+<body>
+    <h5>2025. EGS SMP</h5>
+</body>
+</body>
+</html>
